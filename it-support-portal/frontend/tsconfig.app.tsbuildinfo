@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/layout/mainlayout.tsx","./src/components/layout/sidebar.tsx","./src/lib/api.ts","./src/pages/assetspage.tsx","./src/pages/dashboardpage.tsx","./src/pages/ticketspage.tsx","./src/types/navigation.ts"],"version":"5.9.3"}

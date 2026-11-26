@@ -1,0 +1,76 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  name      String
+  role      String   @default("USER")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  tickets   Ticket[] @relation("ReporterTickets")
+  assets    Asset[]
+}
+
+model Ticket {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String
+  status      String   @default("OPEN")
+  priority    String   @default("MEDIUM")
+  reporterId  Int
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  reporter    User     @relation("ReporterTickets", fields: [reporterId], references: [id])
+}
+
+model Asset {
+  id           Int      @id @default(autoincrement())
+  name         String
+  serialNumber String   @unique
+  category     String
+  ownerId      Int
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  owner        User     @relation(fields: [ownerId], references: [id])
+}
+
+model DeviceRecord {
+  id        Int      @id @default(autoincrement())
+  date      String
+  name      String
+  setName   String
+  status    String
+  room      String?
+  department String?
+  note      String?  @db.Text
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([date])
+}
+
+model DeviceDay {
+  date String @id @db.VarChar(191)
+}
+
+model DeviceHistory {
+  id        Int      @id @default(autoincrement())
+  recordId  Int
+  date      String
+  action    String
+  before    String?  @db.Text
+  after     String?  @db.Text
+  createdAt DateTime @default(now())
+
+  @@index([date, id])
+}
