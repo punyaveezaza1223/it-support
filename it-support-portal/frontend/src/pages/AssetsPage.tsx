@@ -45,7 +45,7 @@ const blank = (date: string): RecordData => ({
   note: "",
   department: "",
 });
-const inputClass = "w-full rounded-lg border border-slate-300 px-3 py-2";
+const inputClass = "mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 focus:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-100";
 const summaryText = (date: string, records: Device[]) => {
   const [year, month, day] = date.split("-");
   const groups = new Map<string, Device[]>();
@@ -190,9 +190,10 @@ export const AssetsPage = (): JSX.Element => {
     }
   };
   return (
-    <section className="space-y-6 rounded-2xl border border-sky/30 bg-white/90 p-6 shadow-sm">
+    <section className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
       <div>
-        <h2 className="text-3xl font-semibold">จัดการอุปกรณ์</h2>
+        <p className="eyebrow">WORKSPACE / IT ASSETS</p>
+        <h2 className="text-3xl font-semibold text-slate-900">จัดการอุปกรณ์</h2>
         <p className="mt-2 text-ink/75">
           วันที่ใหม่จะนำรายการจากวันก่อนหน้าล่าสุดมาให้ และแก้ไขแยกกันในแต่ละวัน
         </p>

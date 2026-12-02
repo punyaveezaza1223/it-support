@@ -74,3 +74,26 @@ model DeviceHistory {
 
   @@index([date, id])
 }
+
+model SupportTicket {
+  id          Int      @id @default(autoincrement())
+  title       String
+  description String   @db.Text
+  requester   String
+  assignee    String?
+  status      String   @default("OPEN")
+  priority    String   @default("MEDIUM")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  activities  SupportTicketActivity[]
+}
+
+model SupportTicketActivity {
+  id        Int           @id @default(autoincrement())
+  ticketId  Int
+  message   String        @db.Text
+  createdAt DateTime      @default(now())
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+
+  @@index([ticketId, id])
+}

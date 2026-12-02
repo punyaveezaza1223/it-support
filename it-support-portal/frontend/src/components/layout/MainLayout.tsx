@@ -1,59 +1,95 @@
-import { Outlet } from "react-router-dom";
-import { Sidebar } from "./Sidebar";
+import { useState } from "react";
+import { NavLink, Outlet } from "react-router-dom";
+
+const links = [
+  { path: "/", label: "ภาพรวม", icon: "▦", end: true },
+  { path: "/tickets", label: "รายการแจ้งซ่อม", icon: "▤", end: true },
+  { path: "/tickets/new", label: "สร้างใบแจ้งซ่อม", icon: "+", end: false },
+  { path: "/assets", label: "จัดการอุปกรณ์", icon: "▣", end: false },
+];
 
 export const MainLayout = (): JSX.Element => {
+  const [collapsed, setCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-[#f4f7fb] text-slate-800">
-      <Sidebar />
-      <div className="lg:pl-[260px]">
-        <header className="sticky top-0 z-20 flex h-[74px] items-center justify-between border-b border-slate-200/80 bg-white/95 px-4 backdrop-blur md:px-7">
-          <div>
-            <p className="text-[11px] font-semibold text-slate-400">
-              ศูนย์บริการเทคโนโลยีสารสนเทศ
-            </p>
-            <h1 className="text-lg font-bold text-slate-900">
-              IT Support Portal
-            </h1>
+    <div className={`app-shell ${collapsed ? "is-collapsed" : ""}`}>
+      {mobileOpen && (
+        <button
+          className="mobile-backdrop"
+          aria-label="ปิดเมนู"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+      <aside className={`app-sidebar ${mobileOpen ? "is-open" : ""}`}>
+        <div className="sidebar-brand">
+          <span className="brand-mark">IT</span>
+          <div className="sidebar-label">
+            <strong>Support Portal</strong>
+            <small>INTERNAL WORKSPACE</small>
           </div>
-          <div className="flex items-center gap-2">
-            <button
-              className="grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
-              aria-label="ค้นหา"
+          <button
+            className="sidebar-close"
+            aria-label="ปิดเมนู"
+            onClick={() => setMobileOpen(false)}
+          >
+            ×
+          </button>
+        </div>
+        <div className="sidebar-section sidebar-label">WORKSPACE</div>
+        <nav className="sidebar-nav" aria-label="เมนูหลัก">
+          {links.map((link) => (
+            <NavLink
+              key={link.path}
+              to={link.path}
+              end={link.end}
+              onClick={() => setMobileOpen(false)}
+              className={({ isActive }) =>
+                `sidebar-link ${isActive ? "active" : ""}`
+              }
             >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-5 w-5 fill-none stroke-current stroke-2"
-              >
-                <circle cx="11" cy="11" r="7" />
-                <path d="m20 20-4-4" />
-              </svg>
-            </button>
-            <button
-              className="relative grid h-10 w-10 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
-              aria-label="แจ้งเตือน"
-            >
-              <svg
-                viewBox="0 0 24 24"
-                className="h-5 w-5 fill-none stroke-current stroke-2"
-              >
-                <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
-                <path d="M10 21h4" />
-              </svg>
-              <span className="absolute right-2 top-2 h-2 w-2 rounded-full border-2 border-white bg-red-500" />
-            </button>
-            <div className="ml-1 flex h-11 items-center rounded-xl border border-slate-200 bg-white px-2">
-              <div className="grid h-8 w-8 place-items-center rounded-lg bg-slate-900 text-xs font-bold text-white">
-                AD
-              </div>
-              <div className="ml-2 hidden pr-1 sm:block">
-                <p className="text-xs font-bold text-slate-800">Admin IT</p>
-                <p className="text-[10px] text-slate-400">ผู้ดูแลระบบ</p>
-              </div>
+              <span className="nav-icon" aria-hidden="true">
+                {link.icon}
+              </span>
+              <span className="sidebar-label">{link.label}</span>
+            </NavLink>
+          ))}
+        </nav>
+        <div className="sidebar-footer">
+          <div className="sidebar-help sidebar-label">
+            <span>✦</span>
+            <div>
+              <strong>IT Support</strong>
+              <p>พื้นที่สำหรับจัดการงานและอุปกรณ์</p>
             </div>
           </div>
+          <button
+            className="collapse-button"
+            onClick={() => setCollapsed((value) => !value)}
+            aria-label={collapsed ? "ขยายเมนู" : "ย่อเมนู"}
+          >
+            {collapsed ? "›" : "‹"}
+            <span className="sidebar-label">ย่อเมนู</span>
+          </button>
+        </div>
+      </aside>
+      <div className="app-content">
+        <header className="app-header">
+          <button
+            className="mobile-menu"
+            onClick={() => setMobileOpen(true)}
+            aria-label="เปิดเมนู"
+          >
+            ☰
+          </button>
+          <div>
+            <span className="header-caption">IT SUPPORT WORKSPACE</span>
+            <p className="header-title">ศูนย์บริการเทคโนโลยีสารสนเทศ</p>
+          </div>
+          <div className="header-indicator">
+            <span className="header-dot" /> Internal portal
+          </div>
         </header>
-
-        <main className="p-4 md:p-6 xl:p-7">
+        <main className="app-main">
           <Outlet />
         </main>
       </div>
